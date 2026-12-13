@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Cmds">
@@ -120,6 +120,9 @@
     <ClInclude Include="dk_server.h">
       <Filter>framework</Filter>
     </ClInclude>
+    <ClInclude Include="dk_server_internal.h">
+      <Filter>framework</Filter>
+    </ClInclude>
     <ClInclude Include="dk_server_cmd.h">
       <Filter>CmdList</Filter>
     </ClInclude>
@@ -205,6 +208,24 @@
     </ClCompile>
     <ClCompile Include="dk_server_cmd.cpp">
       <Filter>CmdList</Filter>
+    </ClCompile>
+    <ClCompile Include="dk_server_routes_analysis.cpp">
+      <Filter>framework</Filter>
+    </ClCompile>
+    <ClCompile Include="dk_server_routes_memory.cpp">
+      <Filter>framework</Filter>
+    </ClCompile>
+    <ClCompile Include="dk_server_routes_session.cpp">
+      <Filter>framework</Filter>
+    </ClCompile>
+    <ClCompile Include="dk_server_routes_state.cpp">
+      <Filter>framework</Filter>
+    </ClCompile>
+    <ClCompile Include="dk_server_routes_ttd.cpp">
+      <Filter>framework</Filter>
+    </ClCompile>
+    <ClCompile Include="dk_server_util.cpp">
+      <Filter>framework</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

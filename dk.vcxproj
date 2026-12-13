@@ -205,6 +205,7 @@
     <ClInclude Include="CmdList.h" />
     <ClInclude Include="dbgdata.h" />
     <ClInclude Include="dk_server.h" />
+    <ClInclude Include="dk_server_internal.h" />
     <ClInclude Include="dk_server_cmd.h" />
     <ClInclude Include="dml.h" />
     <ClInclude Include="handle.h" />
@@ -238,6 +239,12 @@
     <ClCompile Include="dbgdata.cpp" />
     <ClCompile Include="dk_server.cpp" />
     <ClCompile Include="dk_server_cmd.cpp" />
+    <ClCompile Include="dk_server_routes_analysis.cpp" />
+    <ClCompile Include="dk_server_routes_memory.cpp" />
+    <ClCompile Include="dk_server_routes_session.cpp" />
+    <ClCompile Include="dk_server_routes_state.cpp" />
+    <ClCompile Include="dk_server_routes_ttd.cpp" />
+    <ClCompile Include="dk_server_util.cpp" />
     <ClCompile Include="dml.cpp" />
     <ClCompile Include="engextcpp.cpp" />
     <ClCompile Include="handle.cpp" />
