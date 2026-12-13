@@ -46,7 +46,34 @@ jobs:
         }
         
         Write-Host "Build completed successfully."
-    
+
+    - name: Build and Run Unit Tests - Release x64
+      if: matrix.configuration == 'Release' && matrix.platform == 'x64'
+      shell: powershell
+      run: |
+        # Build the test target for every configuration, then run Release x64.
+        foreach ($configuration in @('Debug', 'Release')) {
+          foreach ($platform in @('Win32', 'x64')) {
+            Write-Host "Building dk_tests.vcxproj ($configuration $platform)..."
+            msbuild dk_tests.vcxproj /p:Configuration=$configuration /p:Platform=$platform /p:PlatformToolset=v143 /v:minimal
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "Unit test build failed for $configuration $platform with exit code $LASTEXITCODE"
+              exit $LASTEXITCODE
+            }
+          }
+        }
+
+        $testExe = "x64\Release\dk_tests.exe"
+        Write-Host "Running $testExe..."
+        & ".\$testExe"
+
+        if ($LASTEXITCODE -ne 0) {
+          Write-Host "Unit tests failed with exit code $LASTEXITCODE"
+          exit $LASTEXITCODE
+        }
+
+        Write-Host "Unit tests passed."
+
     - name: Verify Build Output
       shell: powershell
       run: |
