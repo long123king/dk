@@ -230,6 +230,20 @@ Default listens on `http://127.0.0.1:8080`. Stop with `GET /api/server/stop`.
 
 ---
 
+## 🌐 HTTP API
+
+`dk` can expose the current debugger session over a small local REST API — debugger state, memory pages, PE metadata, TTD events, and the Debugger Data Model — so scripts, dashboards, and front-ends can consume it.
+
+```windbg
+0:001> !dk serve_start [host] [port]
+```
+
+It binds to `http://127.0.0.1:8080` by default, answers `GET` (plus `POST` for `/api/command/execute`), and returns JSON. See the **[complete HTTP API reference](docs/http-api.md)** for every route, its query parameters, response shape, and `curl` examples.
+
+> ⚠️ The server has no authentication and runs with debugger privileges. Keep it on loopback and never expose it to untrusted networks — see [SECURITY.md](SECURITY.md).
+
+---
+
 ## 🏗️ Building a New WinDbg C++ Extension
 
 ### 1. Add Windows Kits paths to Visual Studio project settings
@@ -287,6 +301,17 @@ DebugExtensionUninitialize
 DebugExtensionNotify
 help
 ```
+
+---
+
+## 📚 Documentation
+
+| Document | Description |
+|----------|-------------|
+| [🌐 HTTP API Reference](docs/http-api.md) | Every embedded-server route, parameters, response shapes, and examples |
+| [🤝 Contributing](CONTRIBUTING.md) | Prerequisites, build and test steps, conventions, and the PR process |
+| [🔒 Security Policy](SECURITY.md) | Supported versions, private vulnerability reporting, and security considerations |
+| [📄 License](LICENSE) | MIT |
 
 ---
 
