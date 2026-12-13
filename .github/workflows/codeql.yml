@@ -1,0 +1,61 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  security-events: write
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze C/C++
+    runs-on: windows-latest
+
+    permissions:
+      security-events: write
+      contents: read
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v3
+      with:
+        languages: cpp
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v1.1
+
+    - name: Setup Windows SDK Debugging Tools
+      uses: ./.github/actions/setup-windows-sdk
+      with:
+        platform: x64
+
+    - name: Build Solution - Release x64
+      shell: powershell
+      run: |
+        Write-Host "Building Release x64 for CodeQL extraction..."
+        Write-Host "Using SDK paths:"
+        Write-Host "  Include: $env:WindowsSDKDebuggerIncPath"
+        Write-Host "  Library: $env:WindowsSDKDebuggerLibPath"
+
+        msbuild dk.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:WindowsSDKDebuggerIncPath="$env:WindowsSDKDebuggerIncPath" /p:WindowsSDKDebuggerLibPath="$env:WindowsSDKDebuggerLibPath" /m /v:minimal
+
+        if ($LASTEXITCODE -ne 0) {
+          Write-Host "Build failed with exit code $LASTEXITCODE"
+          exit $LASTEXITCODE
+        }
+
+        Write-Host "Build completed successfully."
+
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v3
+      with:
+        category: "/language:cpp"
