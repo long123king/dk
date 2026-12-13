@@ -46,7 +46,30 @@ jobs:
         }
         
         Write-Host "Build completed successfully."
-    
+
+    - name: Build and Run Unit Tests - Release x64
+      if: matrix.configuration == 'Release' && matrix.platform == 'x64'
+      shell: powershell
+      run: |
+        Write-Host "Building dk_tests.vcxproj (${{ matrix.configuration }} ${{ matrix.platform }})..."
+        msbuild dk_tests.vcxproj /p:Configuration=${{ matrix.configuration }} /p:Platform=${{ matrix.platform }} /p:PlatformToolset=v143 /v:minimal
+
+        if ($LASTEXITCODE -ne 0) {
+          Write-Host "Unit test build failed with exit code $LASTEXITCODE"
+          exit $LASTEXITCODE
+        }
+
+        $testExe = "${{ matrix.platform }}\${{ matrix.configuration }}\dk_tests.exe"
+        Write-Host "Running $testExe..."
+        & ".\$testExe"
+
+        if ($LASTEXITCODE -ne 0) {
+          Write-Host "Unit tests failed with exit code $LASTEXITCODE"
+          exit $LASTEXITCODE
+        }
+
+        Write-Host "Unit tests passed."
+
     - name: Verify Build Output
       shell: powershell
       run: |
