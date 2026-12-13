@@ -9,6 +9,8 @@
 [![Platform: Windows x64 | x86](https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20x86-0078d7.svg)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/)
 [![WinDbg Extension](https://img.shields.io/badge/WinDbg-Extension-orange.svg)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blueviolet.svg)](https://en.cppreference.com/w/cpp/17)
+[![Build](https://github.com/long123king/dk/actions/workflows/build.yml/badge.svg)](https://github.com/long123king/dk/actions/workflows/build.yml)
+[![MCP: dk-mcp](https://img.shields.io/badge/MCP-dk--mcp-blueviolet.svg)](https://github.com/long123king/dk-mcp)
 
 </div>
 
@@ -321,6 +323,13 @@ help
 - [Debugger Data Model C++ Overview](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/data-model-cpp-overview)
 - [Time Travel Debugging Overview](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/time-travel-debugging-overview)
 - [tokenext](https://github.com/long123king/tokenext) — the original project that dk evolved from
+
+---
+
+## 🔗 Related projects
+
+- [TimeLens](https://github.com/long123king/TimeLens) — PixiJS frontend for exploring dk's TTD, memory, and PE data in the browser.
+- [dk-mcp](https://github.com/long123king/dk-mcp) — MCP server exposing dk's HTTP API as typed tools for AI agents.
 
 ---
 
